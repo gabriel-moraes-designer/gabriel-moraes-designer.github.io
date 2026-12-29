@@ -1416,7 +1416,8 @@ function go(section, project) {
   state.section = Object.hasOwn(VIEWS, section) ? section : 'inicio';
   state.project = state.section === 'portfolio' ? (project || null) : null;
   const hash = state.project ? state.project : state.section;
-  if (location.hash.slice(1) !== hash) history.replaceState(null, '', '#' + hash);
+  /* em prévias isoladas o navegador proíbe mudar o endereço; a navegação segue sem isso */
+  try { if (location.hash.slice(1) !== hash) history.replaceState(null, '', '#' + hash); } catch (e) {}
   closeMenu();
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
